@@ -176,15 +176,20 @@
         this.youtubePlayer = new YT.Player(target.id, {
           videoId: video.id,
           host: "https://www.youtube.com",
-          playerVars: {
-            autoplay: 1,
-            controls: 1,
-            rel: 0,
-            playsinline: 1,
-            iv_load_policy: 3,
-            fs: 1,
-            origin: window.location.origin
-          },
+         playerVars: {
+  autoplay: 1,
+  controls: 1,
+  rel: 0,
+  playsinline: 1,
+  iv_load_policy: 3,
+
+  // Turn captions/subtitles on for YouTube videos when available.
+  cc_load_policy: 1,
+  cc_lang_pref: "en",
+
+  fs: 1,
+  origin: window.location.origin
+},
           events: {
             onReady: (event) => {
               if (token !== this.playToken || completed) return;
